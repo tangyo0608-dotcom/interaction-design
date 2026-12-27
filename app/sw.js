@@ -1,6 +1,6 @@
 'use strict'
 const prefix='fazi-book-ar-'
-const name=prefix+'803e18cff4b6'
+const name=prefix+'7de90ebc9912'
 const base=self.registration.scope
 const files=['index.html','../manifest.webmanifest','../fazi-192.png','../fazi-512.png'].map(path=>new URL(path,base).href)
 self.addEventListener('install',e=>e.waitUntil((async()=>{
