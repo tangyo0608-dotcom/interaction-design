@@ -1,10 +1,10 @@
 {
   "id": "./",
-  "name": "筏子溪大胃王 · 海報 AR",
+  "name": "筏子溪大胃王 · 繪本與掃描",
   "short_name": "筏子溪 AR",
-  "description": "掃描海報上的粗首馬口鱲與彩鷸，觀看四個角色的動畫。",
+  "description": "翻閱繪本，掃描彩鷸和粗首馬口鱲，觀看四隻動物的動畫。",
   "lang": "zh-Hant",
-  "start_url": "./?app=android",
+  "start_url": "./app/",
   "scope": "./",
   "display": "standalone",
   "theme_color": "#123f3d",

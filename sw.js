@@ -1,6 +1,6 @@
 'use strict'
 const prefix='fazi-river-ar-'
-const name=prefix+'192234eb9133'
+const name=prefix+'reader-192234eb9133'
 const base=self.registration.scope
 const files=['index.html','manifest.webmanifest','fazi-192.png','fazi-512.png'].map(path=>new URL(path,base).href)
 self.addEventListener('install',e=>e.waitUntil((async()=>{
@@ -17,6 +17,7 @@ self.addEventListener('fetch',event=>{
  const req=event.request
  if(req.method!=='GET')return
  const u=new URL(req.url)
+ if(u.pathname===new URL(base).pathname&&u.searchParams.get('app')==='android'&&req.mode==='navigate'){event.respondWith(Response.redirect(new URL('app/',base).href,302));return}
  const plain=u.origin+u.pathname
  const page=plain===base||plain===files[0]
  if(!page&&!files.includes(plain))return
