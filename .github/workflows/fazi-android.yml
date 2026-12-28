@@ -15,7 +15,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          persist-credentials: false
+          persist-credentials: true
       - name: Build and verify offline APK
         run: bash android/build.sh
       - name: Publish the Android test download
@@ -23,4 +23,17 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "fazi-android-1.0-$GITHUB_RUN_NUMBER" --target "$GITHUB_SHA" --title "筏子溪 AR · Android 1.0 測試版" --notes "離線互動繪本與 AR 掃描。Android 7 以上，請更新 Android System WebView。測試版使用獨立測試簽章，換版時可能需先移除舊版。" FaziRiverAR.apk FaziRiverAR.apk.sha256
+          gh release create "fazi-android-1.1-$GITHUB_RUN_NUMBER" --target "$GITHUB_SHA" --title "筏子溪 AR · Android 1.1 測試版" --notes "首頁僅保留閱讀繪本與開啟掃描。Android 7 以上，請更新 Android System WebView。測試版使用獨立測試簽章，換版時可能需先移除舊版。" FaziRiverAR.apk FaziRiverAR.apk.sha256
+
+      - name: Refresh the signed APK served by the QR page
+        if: github.ref == 'refs/heads/main'
+        run: |
+          set -eu
+          sha256sum -c FaziRiverAR.apk.sha256
+          cp FaziRiverAR.apk download/FaziRiverAR.apk
+          cmp FaziRiverAR.apk download/FaziRiverAR.apk
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f -- download/FaziRiverAR.apk
+          git commit -m "Publish signed APK 1.1 build $GITHUB_RUN_NUMBER on Pages"
+          git push origin HEAD:main

@@ -91,7 +91,7 @@ public final class Reader extends Activity {
         if(granted)req.grant(new String[]{PermissionRequest.RESOURCE_VIDEO_CAPTURE});
         else {
             req.deny();
-            Toast.makeText(this,"請在設定中允許相機權限，或使用「辨識照片」。",Toast.LENGTH_LONG).show();
+            Toast.makeText(this,"請在設定中允許相機權限，再重新開啟掃描。",Toast.LENGTH_LONG).show();
         }
     }
     @Override public void onRequestPermissionsResult(int code,String[] permissions,int[] results){
@@ -112,7 +112,7 @@ public final class Reader extends Activity {
         cb.onReceiveValue(list.isEmpty()?null:list.toArray(new Uri[0]));
     }
     @Override public void onBackPressed(){
-        web.evaluateJavascript("(()=>{for(const [a,b] of [['viewer','back'],['reader','exitBook'],['storyStage','storyHome']]){const e=document.getElementById(a);if(e&&!e.hidden){document.getElementById(b).click();return true}}return false})()",r->{if(!"true".equals(r))finish();});
+        web.evaluateJavascript("(()=>{for(const [a,b] of [['viewer','back'],['storyStage','storyHome']]){const e=document.getElementById(a);if(e&&!e.hidden){document.getElementById(b).click();return true}}return false})()",r->{if(!"true".equals(r))finish();});
     }
     @Override protected void onStop(){
         web.evaluateJavascript("document.querySelectorAll('iframe').forEach(f=>f.contentDocument?.querySelectorAll('audio,video').forEach(a=>a.pause()));if(document.querySelector('#viewer:not([hidden])'))document.getElementById('back').click()",null);
