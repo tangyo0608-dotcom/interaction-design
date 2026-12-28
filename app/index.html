@@ -86,6 +86,22 @@ p{line-height:1.63;margin-bottom:18px;font-size:1rem}
 #reader #pickMore{position:relative;overflow:hidden}
 #reader #empty{overflow:auto}
 @media(max-height:540px) and (orientation:landscape){#library{width:100%;display:grid;grid-template-columns:45% 55%;align-items:center}#cover{height:100%;max-height:430px}#library .info{padding:16px}#library h1{font-size:25px}#library .action{height:46px;min-height:46px}#library p{margin-bottom:10px}#library .links{margin:4px}#reader #readScan{display:none}#reader header,#reader footer{padding:4px 10px}}
+</style><style>
+#storyStage{position:fixed;inset:0;background:#f7f1e3;color:#123f3d;display:flex;flex-direction:column}
+#storyTop{display:flex;align-items:center;justify-content:space-between;gap:6px;background:#fffcf1;padding: max(7px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) 7px max(12px,env(safe-area-inset-left));border-bottom:1px solid #e1d6c2}
+#storyTop button,#storyMessage button{min-height:44px;border-radius:22px;background:#e2f0e7;padding:0 15px;font-size:15px;color:#125442;display:inline-flex;align-items:center;justify-content:center;gap:7px}
+#storyTop #storyScan{background:#135a48;color:white}
+#storyTop svg{width:19px;height:19px}
+#storyTop #resume{background:transparent;text-decoration:underline;font-size:14px;padding:0 5px}
+#storyContent{flex:1;min-height:0;position:relative}
+#storyFrame,#storyFrame iframe,#storyMessage{width:100%;height:100%;display:block;border:none}
+#storyMessage{position:absolute;inset:0;background:#f7f1e3;display:grid;place-content:center;justify-items:center;text-align:center;gap:16px;padding:20px}
+#storyMessage button{background:#135a48;color:white}
+#offlineBook{font-size:13px;display:flex;align-items:center;justify-content:center;gap:8px;color:#336a57;line-height:1.6;margin:6px 0 0}
+#library .links label,#other{font-weight:700;color:#1b6552;display:flex;align-items:center;gap:7px;padding:10px 2px;min-height:44px}
+#library .links{width:100%;margin:12px auto 2px}
+@media(max-width:360px){#storyTop button{font-size:13px;padding:0 10px}#storyTop #resume{font-size:12px}}
+@media(max-height:510px) and (orientation:landscape){#storyTop{padding-block:3px}#storyTop button{min-height:37px}#library .info{padding-block:11px}}
 </style></head>
 <body>
 <main id="homeWrap">
@@ -109,11 +125,15 @@ p{line-height:1.63;margin-bottom:18px;font-size:1rem}
 <div id="warning" hidden role="alert"></div>
 <button id="read" class="action"><svg viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v15q5-2 10 1 5-3 10-1V5q-5-2-10 1v15"/></svg>閱讀繪本</button>
 <button class="action" id="open"><svg viewBox="0 0 24 24"><path d="M3 6.5h4l2-3h6l2 3h4q1 0 1 1v11q0 2-2 2H4q-2 0-2-2v-11q0-1 1-1Z"/><circle cx="12" cy="13" r="4.5"/></svg>開啟掃描</button>
-<div class="links"><label><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m3 18 5-4 3 2 5-6 5 6"/></svg>辨識照片<input id="photo" type="file" accept="image/*"></label></div>
-<small>影像只在這台裝置上處理，不會上傳。</small>
+<div class="links"><button id="other"><svg viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v15q5-2 10 1 5-3 10-1V5q-5-2-10 1v15"/></svg>其他繪本</button><i></i><label><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m3 18 5-4 3 2 5-6 5 6"/></svg>辨識照片<input id="photo" type="file" accept="image/*"></label></div>
+<small>影像只在這台裝置上處理，不會上傳。</small><div id="offlineBook" role="status">首次開啟請保持連線，準備離線繪本。</div>
 </div></section></main>
+<section id="storyStage" hidden aria-label="有聲互動繪本">
+<div id="storyTop"><button id="storyHome"><svg viewBox="0 0 24 24"><path d="m14 5-7 7 7 7"/></svg>回首頁</button><button id="resume" hidden>繼續上次閱讀</button><button id="storyScan"><svg viewBox="0 0 24 24"><path d="M3 6.5h4l2-3h6l2 3h4q1 0 1 1v11q0 2-2 2H4q-2 0-2-2v-11q0-1 1-1Z"/><circle cx="12" cy="13" r="4.5"/></svg>開啟掃描</button></div>
+<div id="storyContent"><div id="storyFrame"></div><div id="storyMessage" role="status"><span id="storyLabel">正在打開有聲繪本…</span><button id="retry" hidden>重新載入</button></div></div>
+</section>
 <section id="reader" hidden>
-<header><button id="exitBook">返回</button><strong>閱讀繪本</strong><label id="pickMore">選擇檔案<input id="pages" type="file" accept="image/*,application/pdf" multiple></label></header>
+<header><button id="exitBook">返回</button><strong>其他繪本</strong><label id="pickMore">選擇檔案<input id="pages" type="file" accept="image/*,application/pdf" multiple></label></header>
 <div id="empty"><div class="book"><svg viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v15q5-2 10 1 5-3 10-1V5q-5-2-10 1v15"/></svg></div><h2>開啟繪本</h2><p id="explain" role="status">從手機選擇一本 PDF 或多張書頁圖片。<br>圖片會依檔名順序排列。</p><label id="pick" for="pages">選擇繪本</label></div>
 <div id="spread" hidden><img id="page" draggable="false" alt=""></div>
 <progress id="progress" hidden></progress>
@@ -506,8 +526,8 @@ el('pages').onchange=async e=>{
  let j=0;try{j=Number(localStorage.getItem(key))||0}catch{}go(j)
  }catch{if(serial===job)info('無法開啟 PDF。請連網重試，或改選書頁圖片。')}
 }
-function leave(){show('reader',false);show('homeWrap',true);el('read').focus()}
-el('read').onclick=()=>{show('homeWrap',false);show('reader',true);el('exitBook').focus()}
+function leave(){show('reader',false);show('homeWrap',true);el('other').focus()}
+el('other').onclick=()=>{show('homeWrap',false);show('reader',true);el('exitBook').focus()}
 el('exitBook').onclick=leave;el('readScan').onclick=()=>{leave();el('open').click()}
 el('prev').onclick=()=>go(i-1);el('next').onclick=()=>i===count-1?leave():go(i+1)
 let point
@@ -515,4 +535,94 @@ el('spread').ontouchstart=e=>point=e.touches.length===1?e.touches[0]:null
 el('spread').ontouchend=e=>{if(!point||window.visualViewport?.scale>1.05)return;const dx=e.changedTouches[0].clientX-point.clientX,dy=e.changedTouches[0].clientY-point.clientY;point=null;if(Math.abs(dx)>Math.max(45,Math.abs(dy)*1.4))go(i+(dx<0?1:-1))}
 document.addEventListener('keydown',e=>{if(el('reader').hidden)return;if(e.key==='Escape')leave();if(e.key==='ArrowRight')go(i+1);if(e.key==='ArrowLeft')go(i-1)})
 })()
+</script><script>(()=>{
+const id=s=>document.getElementById(s),wrap=id('homeWrap'),stage=id('storyStage'),holder=id('storyFrame'),loading=id('storyMessage'),info=id('offlineBook');
+let frame,delay;
+function refreshOffline(){
+ if(!navigator.serviceWorker?.controller)return
+ navigator.serviceWorker.controller.postMessage({type:'checkStory'})
+}
+if('serviceWorker' in navigator){
+ navigator.serviceWorker.addEventListener('message',e=>{
+  if(e.data?.type!=='storyStatus')return;
+  info.textContent=e.data.stored?'繪本已備妥，可離線閱讀':'請保持連線，正在準備離線繪本…'
+ })
+ navigator.serviceWorker.addEventListener('controllerchange',refreshOffline);
+ navigator.serviceWorker.ready.then(refreshOffline).catch(()=>{});
+ window.addEventListener('pageshow',refreshOffline)
+}
+function removeFrame(){
+ clearTimeout(delay);
+ if(frame){
+  try{frame.contentDocument?.getElementById('voice')?.pause()}catch{}
+  frame.remove();frame=null
+ }
+}
+function fail(){
+ loading.hidden=false;id('storyLabel').textContent='暫時無法開啟繪本，請連線後重試。';id('retry').hidden=false
+}
+function mount(){
+ removeFrame();loading.hidden=false;id('retry').hidden=true;
+ id('storyLabel').textContent='正在打開有聲繪本…';
+ const f=frame=document.createElement('iframe');
+ f.title='筏子溪大胃王爭霸戰・有聲互動繪本';
+ f.allow='autoplay';f.onload=()=>{
+  if(frame!==f)return;
+  clearTimeout(delay);
+  try{
+   const d=f.contentDocument;
+   if(!d?.getElementById('title')?.textContent||!d.getElementById('illustration')?.getAttribute('src'))return fail();
+   const nav=d.getElementById('dots');
+   let saved=0;
+   try{saved=Number(sessionStorage.getItem('fazi-story-page'))||0}catch{}
+   if(saved>0&&nav.children[saved]){
+    id('resume').textContent='繼續上次閱讀';id('resume').hidden=false;
+    id('resume').onclick=()=>{nav.children[saved].click();id('resume').hidden=true}
+   }
+   const remember=()=>{
+    const pos=Array.from(nav.children).findIndex(b=>b.getAttribute('aria-current')==='page');
+    if(pos<0)return;
+    id('resume').hidden=true;
+    try{sessionStorage.setItem('fazi-story-page',String(pos))}catch{}
+   }
+   new MutationObserver(remember).observe(d.getElementById('tag'),{childList:true,subtree:true});
+   d.addEventListener('keydown',e=>{if(e.key==='Escape'&&d.getElementById('zoom').hidden&&!e.repeat){e.stopPropagation();closeBook(false)}},true);
+   loading.hidden=true;refreshOffline()
+  }catch{fail()}
+ };
+ f.onerror=fail;f.src='./story.html';
+ holder.appendChild(f);
+ delay=setTimeout(()=>{if(frame===f&&!loading.hidden){id('storyLabel').textContent='繪本載入中，首次開啟請保持連線。';id('retry').hidden=false}},18000)
+}
+function enter(){
+ if(!stage.hidden)return;
+ id('warning').hidden=true;wrap.hidden=true;stage.hidden=false;
+ id('resume').hidden=true;id('storyHome').focus();mount()
+}
+function exit(){
+ removeFrame();stage.hidden=true;wrap.hidden=false;id('resume').hidden=true;id('read').focus({preventScroll:true})
+}
+function closeBook(scan){
+ exit();
+ if(history.state?.faziReader)history.back();
+ if(scan)id('open').click()
+}
+id('read').onclick=()=>{
+ if(!id('open').disabled){
+  history.pushState({faziReader:true},'',location.pathname+location.search+'#story');
+  enter()
+ }
+}
+id('retry').onclick=mount;
+id('storyHome').onclick=()=>closeBook(false);
+id('storyScan').onclick=()=>closeBook(true);
+window.addEventListener('popstate',()=>{
+ if(location.hash==='#story'){
+  if(!id('viewer').hidden)id('back').click();
+  id('reader').hidden=true;enter()
+ }else if(!stage.hidden)exit()
+});
+window.addEventListener('keydown',e=>{if(!stage.hidden&&e.key==='Escape')closeBook(false)});
+if(location.hash==='#story')enter()
+})();
 </script></body></html>

@@ -1,8 +1,8 @@
 'use strict'
 const prefix='fazi-book-ar-'
-const name=prefix+'7de90ebc9912'
+const name=prefix+'5b2c3eb829af-c8cb2b4a'
 const base=self.registration.scope
-const files=['index.html','../manifest.webmanifest','../fazi-192.png','../fazi-512.png'].map(path=>new URL(path,base).href)
+const files=['index.html','../manifest.webmanifest','../fazi-192.png','../fazi-512.png','story.html'].map(path=>new URL(path,base).href)
 self.addEventListener('install',e=>e.waitUntil((async()=>{
  const cache=await caches.open(name)
  await cache.addAll(files.map(url=>new Request(url,{cache:'reload'})))
@@ -32,5 +32,14 @@ self.addEventListener('fetch',event=>{
    return r.ok?r:local||r
   }).catch(()=>local||Response.error())
   return local?Promise.race([net,new Promise(resolve=>setTimeout(()=>resolve(local),2400))]):net
+ })())
+})
+
+self.addEventListener('message',event=>{
+ if(event.data?.type!=='checkStory'||!event.source)return
+ event.waitUntil((async()=>{
+  const cache=await caches.open(name)
+  const stored=!!(await cache.match(files[0]))&&!!(await cache.match(files[4]))
+  event.source.postMessage({type:'storyStatus',stored})
  })())
 })
