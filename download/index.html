@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-Hant" translate="no"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#103f3b">
+<title>筏子溪 AR｜下載 Android App</title>
+<link rel="icon" href="../fazi-192.png">
+<style>
+*{box-sizing:border-box}
+body{min-height:100vh;min-height:100svh;margin:0;padding:24px 16px;background:#123f3d;display:grid;place-items:center;color:#193f37;font:16px/1.65 "PingFang TC","Microsoft JhengHei",sans-serif}
+main{background:#fffcef;width:min(100%,780px);padding:42px;border-radius:32px;display:grid;grid-template-columns:1fr 230px;gap:36px;align-items:center;box-shadow:0 14px 48px #072f2d77}
+header{display:flex;gap:18px;align-items:center;line-height:1.32}
+header img{width:92px;border-radius:26%;border:1px solid #e8d8a9}
+h1{margin:0 0 4px;font-size:clamp(26px,4vw,34px);letter-spacing:.04em}
+strong{font-size:15px;letter-spacing:.1em;color:#657254}
+p{margin:22px 0 18px}a{color:#14584c;text-underline-offset:4px}nav{display:grid;gap:10px}
+nav a{display:flex;align-items:center;justify-content:center;gap:9px;text-decoration:none;min-height:54px;border-radius:15px;font-size:17px;font-weight:700;color:#fffcef;background:#14594e}
+nav a:hover{filter:brightness(1.12)}nav a:focus-visible{outline:3px solid #c28423;outline-offset:2px}
+svg{width:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linejoin:round;stroke-linecap:round}
+#web{color:#193f37;background:#f9e7ac}
+small{color:#50655b;font-size:13px;display:block;margin-top:14px;text-align:center}
+aside{text-align:center;font-size:14px;border-left:1px solid #d8dcc6;padding-left:28px}aside img{width:100%;display:block;margin:10px auto;border-radius:16px}
+details{font-size:14px;margin-top:18px;border-top:1px solid #d8dcc6;padding-top:12px}
+summary{font-weight:bold;cursor:pointer}details p{margin:9px 0}#ios{display:none}
+@media(max-width:705px){main{max-width:440px;display:block;padding:30px 23px}aside{display:none}header img{width:74px}p{font-size:15px}}
+@media(max-width:360px){main{padding:22px 16px}header{gap:12px}header img{width:64px}strong{font-size:13px}}
+</style></head>
+<body><main><section>
+<header><img src="../fazi-192.png" alt="綠披風彩鷸"><div><h1>筏子溪 AR</h1><strong>筏子溪大胃王</strong></div></header>
+<p>翻開有聲繪本，和溪邊的動物一起冒險。再將鏡頭對準海報上的一隻魚或一隻鳥，看看牠怎麼動！</p>
+<nav><a id="apk" href="https://github.com/tangyo0608-dotcom/interaction-design/releases/download/fazi-android-1.0-1/FaziRiverAR.apk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>下載 Android App</a>
+<a id="web" href="../app/">直接開啟網頁版 <span aria-hidden="true">→</span></a></nav>
+<small id="meta">Android 7.0 以上 · 測試版 1.0 · APK 12.1 MB</small>
+<small id="ios">iPhone 請使用 Safari 開啟網頁版。</small>
+<details><summary>如何安裝與使用？</summary>
+<p>Android 手機下載後，開啟 FaziRiverAR.apk，依系統提示安裝。若裝置不支援安裝，請使用網頁版。</p>
+<p>App 已內建繪本與掃描素材，可離線使用。首次開啟掃描時，請允許使用相機。相機畫面只會在裝置上處理。</p>
+<p>iPhone 請開啟網頁版。首次使用時請保持連線，等到畫面顯示「繪本已備妥」再離線。</p>
+<a href="https://github.com/tangyo0608-dotcom/interaction-design/releases/tag/fazi-android-1.0-1">查看版本資訊與檔案校驗碼</a>
+</details></section>
+<aside>用手機相機掃描下載<img src="FaziRiverApp_QR.png" alt="筏子溪 AR 下載頁 QR Code"><a download href="FaziRiverApp_QR.png">儲存 QR Code</a></aside>
+</main><script>
+if(/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)){
+ for(const el of ['apk','meta'])document.getElementById(el).style.display='none';
+ document.getElementById('ios').style.display='block'
+}
+</script></body></html>
