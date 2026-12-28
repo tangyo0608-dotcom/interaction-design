@@ -1,0 +1,26 @@
+name: Package Fazi Creek Android preview
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/fazi-android.yml', 'android/**']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Build and verify offline APK
+        run: bash android/build.sh
+      - name: Publish the Android test download
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "fazi-android-1.0-$GITHUB_RUN_NUMBER" --target "$GITHUB_SHA" --title "筏子溪 AR · Android 1.0 測試版" --notes "離線互動繪本與 AR 掃描。Android 7 以上，請更新 Android System WebView。測試版使用獨立測試簽章，換版時可能需先移除舊版。" FaziRiverAR.apk FaziRiverAR.apk.sha256
